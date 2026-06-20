@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Manzar Maaz — Backend & Cloud Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F141B;
+    --panel: #161D27;
+    --panel-2: #131922;
+    --border: #232C39;
+    --border-soft: #1B232E;
+    --text: #C9D3DD;
+    --text-dim: #7C8896;
+    --text-bright: #F1F4F7;
+    --amber: #F0A33C;
+    --amber-dim: rgba(240,163,60,0.13);
+    --teal: #4FD1C5;
+    --teal-dim: rgba(79,209,197,0.13);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --radius: 7px;
+    --maxw: 1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+  }
+  a{color:var(--amber); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:4px;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--text-dim); display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; display:inline-block; flex-shrink:0;}
+  .dot.amber{background:var(--amber); box-shadow:0 0 0 3px var(--amber-dim);}
+  .dot.teal{background:var(--teal); box-shadow:0 0 0 3px var(--teal-dim);}
+
+  /* ===== Status bar ===== */
+  .statusbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,20,27,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  .statusbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; font-family:var(--mono); font-size:13px;
+  }
+  .statusbar .who{color:var(--text-bright); font-weight:700; letter-spacing:0.02em;}
+  .statusbar .nav{display:flex; gap:22px; color:var(--text-dim);}
+  .statusbar .nav a{color:var(--text-dim);}
+  .statusbar .nav a:hover{color:var(--teal); text-decoration:none;}
+  .statusbar .status-pill{
+    display:flex; align-items:center; gap:7px; color:var(--teal);
+    border:1px solid var(--border); padding:5px 10px; border-radius:20px; font-size:11px;
+  }
+  @media (max-width:720px){ .statusbar .nav{display:none;} }
+
+  /* ===== Hero ===== */
+  .hero{padding:84px 0 56px;}
+  .hero h1{
+    font-family:var(--mono); font-weight:800; color:var(--text-bright);
+    font-size:clamp(28px, 5vw, 48px); line-height:1.18; margin:0 0 18px; max-width:780px;
+  }
+  .hero h1 .hl{color:var(--amber);}
+  .hero p.lede{font-size:17px; color:var(--text); max-width:620px; margin:0 0 30px;}
+  .hero .ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; font-weight:500; padding:11px 20px;
+    border-radius:var(--radius); border:1px solid var(--border); cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{background:var(--amber); color:#1A1304; border-color:var(--amber);}
+  .btn.primary:hover{background:#f5b256; text-decoration:none;}
+  .btn.ghost{color:var(--text); background:transparent;}
+  .btn.ghost:hover{border-color:var(--teal); color:var(--teal); text-decoration:none;}
+
+  /* signature: request-flow diagram */
+  .flow{
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--panel-2);
+    padding:26px 20px 22px; position:relative; overflow:hidden;
+  }
+  .flow .flow-label{font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-bottom:18px; letter-spacing:0.08em;}
+  .flow-track{display:flex; align-items:center; justify-content:space-between; position:relative; padding:0 4px;}
+  .flow-line{
+    position:absolute; top:50%; left:24px; right:24px; height:1px; background:var(--border);
+  }
+  .flow-pulse{
+    position:absolute; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%;
+    background:var(--teal); box-shadow:0 0 12px 2px var(--teal-dim);
+    animation: travel 5s ease-in-out infinite;
+  }
+  @keyframes travel{
+    0%{left:0%; opacity:0;}
+    4%{opacity:1;}
+    20%{left:0%;}
+    24%{left:25%;}
+    44%{left:25%;}
+    48%{left:50%;}
+    68%{left:50%;}
+    72%{left:75%;}
+    92%{left:75%; opacity:1;}
+    96%{left:100%; opacity:0;}
+    100%{left:100%; opacity:0;}
+  }
+  .flow-node{
+    position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px;
+    background:var(--panel-2); padding:0 4px; flex:1; text-align:center;
+  }
+  .flow-node .box{
+    width:42px; height:42px; border-radius:8px; background:var(--panel); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:16px; color:var(--text-bright);
+  }
+  .flow-node .lbl{font-family:var(--mono); font-size:10.5px; color:var(--text-dim); white-space:nowrap;}
+  @media (max-width:680px){
+    .flow-node .lbl{font-size:9px;}
+    .flow-node .box{width:34px; height:34px; font-size:13px;}
+  }
+
+  /* ===== Section shells ===== */
+  section{padding:64px 0;}
+  section.alt{background:linear-gradient(180deg, transparent, rgba(22,29,39,0.35), transparent);}
+  h2.sectitle{
+    font-family:var(--mono); color:var(--text-bright); font-size:22px; margin:0 0 8px; font-weight:700;
+  }
+  p.secsub{color:var(--text-dim); margin:0 0 36px; max-width:620px; font-size:14.5px;}
+
+  /* ===== Metrics strip ===== */
+  .metrics{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:8px;}
+  .metric{background:var(--panel); padding:22px 18px;}
+  .metric .num{font-family:var(--mono); font-size:26px; color:var(--amber); font-weight:700;}
+  .metric .lbl{font-size:12.5px; color:var(--text-dim); margin-top:6px;}
+  @media (max-width:720px){ .metrics{grid-template-columns:repeat(2,1fr);} }
+
+  /* ===== About ===== */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;}
+  .about-grid p{font-size:15px; color:var(--text);}
+  @media (max-width:780px){ .about-grid{grid-template-columns:1fr;} }
+  .stack-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--text); background:var(--panel);
+    border:1px solid var(--border); padding:5px 10px; border-radius:5px;
+  }
+
+  /* ===== Projects ===== */
+  .project{
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--panel);
+    padding:26px 26px 24px; margin-bottom:20px;
+  }
+  .project.flagship{border-color:#3A3322; background:linear-gradient(135deg, var(--panel), #1A1610);}
+  .project-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:10px; flex-wrap:wrap;}
+  .project-head h3{font-family:var(--mono); color:var(--text-bright); font-size:17px; margin:0;}
+  .project-status{font-family:var(--mono); font-size:11px; display:flex; align-items:center; gap:6px;}
+  .project-status.live{color:var(--teal);}
+  .project-status.shipped{color:var(--text-dim);}
+  .project p.pitch{margin:0 0 14px; font-size:14.5px; color:var(--text);}
+  .project ul{margin:0 0 16px; padding-left:18px; font-size:13.8px; color:var(--text);}
+  .project ul li{margin-bottom:6px;}
+  .project-footer{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  .project-links{display:flex; gap:16px; font-family:var(--mono); font-size:12.5px;}
+  .badge-flagship{
+    font-family:var(--mono); font-size:10.5px; color:var(--amber); border:1px solid #4A3A1C;
+    background:var(--amber-dim); padding:3px 8px; border-radius:4px; letter-spacing:0.06em;
+  }
+
+  /* ===== Experience (commit-log) ===== */
+  .commit{display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--border-soft);}
+  .commit:last-child{border-bottom:none;}
+  .commit .hash{font-family:var(--mono); color:var(--text-dim); font-size:12px; padding-top:3px; flex-shrink:0; width:96px;}
+  .commit .body h3{margin:0 0 3px; font-size:15.5px; color:var(--text-bright); font-family:var(--mono);}
+  .commit .body .role{font-size:12.5px; color:var(--text-dim); margin-bottom:10px;}
+  .commit .body ul{margin:0; padding-left:18px; font-size:13.8px;}
+  .commit .body ul li{margin-bottom:6px;}
+
+  /* ===== Skills ===== */
+  .skill-group{margin-bottom:18px;}
+  .skill-group .glabel{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:10px; display:block;}
+
+  /* ===== Education / Certs ===== */
+  .ed-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media (max-width:780px){ .ed-grid{grid-template-columns:1fr;} }
+  .panel-card{border:1px solid var(--border); border-radius:var(--radius); background:var(--panel); padding:22px;}
+  .panel-card h3{font-family:var(--mono); font-size:14px; color:var(--text-bright); margin:0 0 12px;}
+  .panel-card ul{margin:0; padding-left:18px; font-size:13.5px;}
+  .panel-card ul li{margin-bottom:7px;}
+
+  /* ===== Contact ===== */
+  .contact-box{
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--panel-2);
+    padding:30px; font-family:var(--mono); font-size:14px;
+  }
+  .contact-box .prompt{color:var(--teal); margin-bottom:14px;}
+  .contact-box .row{display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+  .contact-box .row span.key{color:var(--text-dim); width:90px; flex-shrink:0;}
+  footer{padding:28px 0 50px; text-align:center; color:var(--text-dim); font-family:var(--mono); font-size:11.5px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .flow-pulse{animation:none; opacity:0;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="wrap">
+    <div class="who">MANZAR&nbsp;MAAZ</div>
+    <nav class="nav">
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="status-pill"><span class="dot teal"></span>OPEN TO ROLES</div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot teal"></span>HYDERABAD, IN · REMOTE-FRIENDLY</div>
+    <h1>Backend systems that keep running <span class="hl">after you've stopped watching them.</span></h1>
+    <p class="lede">I'm Mohammed Manzar Maaz — a Backend &amp; Cloud Engineer who builds Django/FastAPI APIs, async task pipelines, AI-powered RAG services, and containerized infrastructure that doesn't page anyone at 2am.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#projects">View projects →</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="https://github.com/ManzarMaaz" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="flow">
+      <div class="flow-label">// live trace — flight-alert-engine.track_flights()</div>
+      <div class="flow-track">
+        <div class="flow-line"></div>
+        <div class="flow-pulse"></div>
+        <div class="flow-node"><div class="box">⇄</div><div class="lbl">CLIENT</div></div>
+        <div class="flow-node"><div class="box">⚡</div><div class="lbl">FASTAPI</div></div>
+        <div class="flow-node"><div class="box">▤</div><div class="lbl">REDIS</div></div>
+        <div class="flow-node"><div class="box">⚙</div><div class="lbl">WORKER</div></div>
+        <div class="flow-node"><div class="box">◆</div><div class="lbl">ALERT</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="metrics">
+      <div class="metric"><div class="num">15%</div><div class="lbl">faster SQL execution after query refactor</div></div>
+      <div class="metric"><div class="num">20%</div><div class="lbl">fewer critical bugs after a pytest pass</div></div>
+      <div class="metric"><div class="num">50+</div><div class="lbl">concurrent async routes, rate-limited safely</div></div>
+      <div class="metric"><div class="num">5</div><div class="lbl">containers, one command, zero-downtime deploy</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot amber"></span>ABOUT</div>
+    <div class="about-grid">
+      <p>
+        I graduated with a B.Tech in AI &amp; ML from JNTUH in 2025, but most of my time goes into the backend, not the model —
+        designing APIs, queues, and deploy pipelines that the rest of a system depends on. Recent internships had me refactoring
+        production SQL, hardening auth flows, and shipping under code review. My side projects go further: distributed
+        microservices, async task offloading with Celery, and infrastructure I provision and deploy myself on AWS.
+        I'm currently looking for a full-time Backend or Cloud Engineering role.
+      </p>
+      <div>
+        <div class="eyebrow" style="margin-bottom:12px;">CORE STACK</div>
+        <div class="stack-tags">
+          <span class="tag">Python</span><span class="tag">Django / DRF</span><span class="tag">FastAPI</span>
+          <span class="tag">Celery + Redis</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+          <span class="tag">AWS (EC2/S3/IAM)</span><span class="tag">GitHub Actions</span><span class="tag">Nginx</span>
+          <span class="tag">LlamaIndex / RAG</span><span class="tag">pgvector</span><span class="tag">Gemini API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="projects">
+  <div class="wrap">
+    <h2 class="sectitle">Projects</h2>
+    <p class="secsub">Five things I've shipped end-to-end — architecture, deploy pipeline, and all.</p>
+
+    <div class="project flagship">
+      <div class="project-head">
+        <h3>Distributed Flight Aggregator <span class="badge-flagship">FLAGSHIP · AI-POWERED</span></h3>
+        <div class="project-status live"><span class="dot teal"></span>SHIPPED · SELF-HOSTED</div>
+      </div>
+      <p class="pitch">A distributed flight-monitoring platform that tracks prices, pages you when one drops — and answers questions about airline policy using a RAG pipeline over its own document store.</p>
+      <ul>
+        <li>5-service distributed system (FastAPI, PostgreSQL + pgvector, Redis, Celery Worker, Celery Beat) deployable anywhere with one Docker Compose command.</li>
+        <li>Async polling pipeline: Celery Beat schedules sweeps, workers resolve city names to IATA codes, query Amadeus, and compare prices against saved thresholds — all off the request path.</li>
+        <li>Built a Retrieval-Augmented Generation engine on top: policy documents are chunked, embedded with Gemini Embedding-2, and stored in pgvector for semantic search via LlamaIndex.</li>
+        <li>Exposes a conversational flight-policy assistant (<code>/ai/ask-policy</code>, <code>/ai/chat</code>) that answers questions like "what's the pet transport policy?" with cited, relevance-scored sources rather than keyword matches.</li>
+        <li>Dual-channel alerts — Twilio SMS and Gmail SMTP — fire the moment a tracked price clears a user's threshold.</li>
+      </ul>
+      <div class="project-footer">
+        <div class="stack-tags">
+          <span class="tag">FastAPI</span><span class="tag">Celery</span><span class="tag">Redis</span><span class="tag">PostgreSQL + pgvector</span><span class="tag">LlamaIndex</span><span class="tag">Gemini</span><span class="tag">Docker Compose</span><span class="tag">Amadeus API</span>
+        </div>
+        <div class="project-links"><a href="https://github.com/ManzarMaaz/flight-aggregator" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>The Open Log 2.0 — Cloud-Native Django CMS</h3>
+        <div class="project-status live"><span class="dot teal"></span>LIVE</div>
+      </div>
+      <p class="pitch">A multi-tenant blogging platform with role-based access control, rich-text publishing, and a fully automated zero-downtime deploy pipeline.</p>
+      <ul>
+        <li>Provisioned and deployed to AWS EC2 over SSH; containerized with Docker Compose for dev/prod parity.</li>
+        <li>GitHub Actions CI/CD pipeline — every push to <code>main</code> deploys automatically with zero downtime.</li>
+        <li>Media uploads route straight to S3 via Boto3, gated by IAM role-based access rather than the app server.</li>
+        <li>Nginx reverse proxy, Let's Encrypt SSL, and WhiteNoise static delivery for production-grade serving.</li>
+        <li>Three-tier access model — admin, registered users, and guests — with django-ckeditor for formatted posts.</li>
+      </ul>
+      <div class="project-footer">
+        <div class="stack-tags">
+          <span class="tag">Django</span><span class="tag">AWS EC2/S3</span><span class="tag">GitHub Actions</span><span class="tag">Nginx</span><span class="tag">Let's Encrypt</span>
+        </div>
+        <div class="project-links">
+          <a href="https://the-open-log.duckdns.org" target="_blank" rel="noopener">Live site ↗</a>
+          <a href="https://github.com/ManzarMaaz" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>Enterprise REST API — Django / DRF</h3>
+        <div class="project-status live"><span class="dot teal"></span>LIVE ON RAILWAY</div>
+      </div>
+      <p class="pitch">A discoverable, production-style REST API built around DRF's ModelViewSets — half the boilerplate, none of the N+1 queries.</p>
+      <ul>
+        <li>ModelViewSets + DefaultRouters cut repetitive view code by roughly 50%.</li>
+        <li>Eliminated N+1 query bottlenecks with <code>select_related</code>, verified using Django Debug Toolbar.</li>
+        <li>HyperlinkedModelSerializer keeps JSON payloads REST-discoverable rather than ID-only.</li>
+      </ul>
+      <div class="project-footer">
+        <div class="stack-tags"><span class="tag">Django REST Framework</span><span class="tag">PostgreSQL</span><span class="tag">Gunicorn</span><span class="tag">Railway</span></div>
+        <div class="project-links"><a href="https://github.com/ManzarMaaz" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>Backend Microservice — Menu API</h3>
+        <div class="project-status live"><span class="dot teal"></span>LIVE ON RENDER</div>
+      </div>
+      <p class="pitch">A lean async microservice with strict request validation and self-documenting API docs out of the box.</p>
+      <ul>
+        <li>Bootstrapped with FastAPI + Uvicorn, using Pydantic models for strict input validation.</li>
+        <li>Auto-generated OpenAPI / Swagger docs ship with zero extra effort.</li>
+      </ul>
+      <div class="project-footer">
+        <div class="stack-tags"><span class="tag">FastAPI</span><span class="tag">Uvicorn</span><span class="tag">Pydantic</span><span class="tag">OpenAPI</span></div>
+        <div class="project-links"><a href="https://github.com/ManzarMaaz" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>High-Volume Automated ETL Pipeline</h3>
+        <div class="project-status shipped"><span class="dot"></span>SHIPPED</div>
+      </div>
+      <p class="pitch">Scrapes 1,000+ structured records from JavaScript-heavy pages and pipes them straight into Google Sheets.</p>
+      <ul>
+        <li>Harvested structured data from AJAX-heavy pages using Selenium and BeautifulSoup.</li>
+        <li>Built in rate-limiting to work around anti-scraping defenses and automated the full ingestion flow.</li>
+      </ul>
+      <div class="project-footer">
+        <div class="stack-tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">BeautifulSoup</span><span class="tag">Google Sheets API</span></div>
+        <div class="project-links"><a href="https://github.com/ManzarMaaz" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="sectitle">Experience</h2>
+    <p class="secsub">Two internships, both fully remote, both with real production code on the line.</p>
+
+    <div class="commit">
+      <div class="hash">OCT–DEC 2025</div>
+      <div class="body">
+        <h3>Python Developer Intern · Elevate Labs</h3>
+        <div class="role">Remote</div>
+        <ul>
+          <li>Refactored legacy SQL queries and ORM logic in a production CMS, cutting average query execution time by 15%.</li>
+          <li>Designed OAuth 2.0 authentication flows, hardening external API endpoints against unauthorized access.</li>
+          <li>Wrote pytest suites that reduced the critical bug backlog by 20% within the first sprint.</li>
+          <li>Rated Best Performer (5-star) for code quality and debugging speed across all deliverables.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="commit">
+      <div class="hash">JUL–AUG 2025</div>
+      <div class="body">
+        <h3>Python Developer Intern · CodSoft</h3>
+        <div class="role">Remote</div>
+        <ul>
+          <li>Built a full CRUD Contact Management System in Python and SQLite, following MVC architecture.</li>
+          <li>Added structured input validation and exception handling, removing an entire class of data-integrity bugs.</li>
+          <li>Shipped modular, PEP-8-compliant code — every pull request merged without revision.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <h2 class="sectitle">Skills</h2>
+    <p class="secsub">Grouped by where they show up in a system, not alphabetically.</p>
+
+    <div class="skill-group">
+      <span class="glabel">Languages</span>
+      <div class="stack-tags"><span class="tag">Python 3</span><span class="tag">SQL</span><span class="tag">Bash</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="glabel">Backend Frameworks</span>
+      <div class="stack-tags"><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">FastAPI</span><span class="tag">Flask</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="glabel">AI &amp; RAG</span>
+      <div class="stack-tags"><span class="tag">LlamaIndex</span><span class="tag">Gemini API</span><span class="tag">pgvector</span><span class="tag">Embeddings</span><span class="tag">Semantic Search</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="glabel">Async &amp; Task Queues</span>
+      <div class="stack-tags"><span class="tag">Celery</span><span class="tag">Celery Beat</span><span class="tag">Redis</span><span class="tag">asyncio</span><span class="tag">httpx</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="glabel">Cloud &amp; Infrastructure</span>
+      <div class="stack-tags"><span class="tag">AWS EC2</span><span class="tag">AWS S3</span><span class="tag">IAM</span><span class="tag">Linux / Ubuntu</span><span class="tag">SSH</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="glabel">Containerization &amp; DevOps</span>
+      <div class="stack-tags"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">GitHub Actions</span><span class="tag">pre-commit</span><span class="tag">Zero-downtime deploys</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="glabel">Databases &amp; ORM</span>
+      <div class="stack-tags"><span class="tag">PostgreSQL</span><span class="tag">Django ORM</span><span class="tag">SQLAlchemy</span><span class="tag">SQLite</span><span class="tag">MySQL</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="glabel">Architecture &amp; Security</span>
+      <div class="stack-tags"><span class="tag">REST APIs</span><span class="tag">Microservices</span><span class="tag">RBAC</span><span class="tag">OAuth 2.0</span><span class="tag">Gunicorn / Uvicorn / Nginx</span></div>
+    </div>
+    <div class="skill-group">
+      <span class="glabel">Testing &amp; Tools</span>
+      <div class="stack-tags"><span class="tag">pytest</span><span class="tag">unittest</span><span class="tag">Django Debug Toolbar</span><span class="tag">Git/GitHub</span><span class="tag">Postman</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2 class="sectitle">Education &amp; Certifications</h2>
+    <div class="ed-grid">
+      <div class="panel-card">
+        <h3>B.Tech, Computer Science (AI &amp; ML)</h3>
+        <ul>
+          <li>JNTUH — Dec 2021 to Jul 2025</li>
+          <li>Major Project: Grade 'O' (Outstanding)</li>
+          <li>Deep Learning: A+ &nbsp;·&nbsp; Neural Networks: B+</li>
+        </ul>
+      </div>
+      <div class="panel-card">
+        <h3>Certifications</h3>
+        <ul>
+          <li>Oracle Cloud Infrastructure (OCI) Foundations Associate — Oracle, 2026</li>
+          <li>HackerRank REST API Certification — HackerRank, 2026</li>
+          <li>Data Statistics &amp; Analytics (Python) — CITD, Govt. of India, 2024</li>
+          <li>The Complete Python Pro Bootcamp — Udemy, 2025</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap">
+    <h2 class="sectitle">Contact</h2>
+    <p class="secsub">Open to full-time Backend / Cloud Engineering roles.</p>
+    <div class="contact-box">
+      <div class="prompt">$ whoami --contact</div>
+      <div class="row"><span class="key">email</span><a href="mailto:manzarmaaz@proton.me">manzarmaaz@proton.me</a></div>
+      <div class="row"><span class="key">linkedin</span><a href="https://linkedin.com/in/mohammed-manzar-maaz" target="_blank" rel="noopener">linkedin.com/in/mohammed-manzar-maaz</a></div>
+      <div class="row"><span class="key">github</span><a href="https://github.com/ManzarMaaz" target="_blank" rel="noopener">github.com/ManzarMaaz</a></div>
+      <div class="row"><span class="key">location</span><span>Hyderabad, Telangana, India</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 MOHAMMED MANZAR MAAZ — BUILT WITH HTML/CSS, NO FRAMEWORK</footer>
+
+</body>
+</html>
